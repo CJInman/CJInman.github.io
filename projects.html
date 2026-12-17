@@ -1,295 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects | Christopher Inman</title>
-
+  <meta name="description" content="Data projects by Christopher Inman using Python, pandas, SQL and Power BI." />
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      d.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #0f1117;
-      --bg-nav:    #13161f;
-      --surface:   #1c1f2b;
-      --text:      #e2e4ec;
-      --text-mid:  #9da3b4;
-      --text-faint:#7d818d;
-      --accent:    #5c7fa3;
-      --accent-hi: #7fa6cc;
-      --highlight: #c8a96a;
-      --green:     #5fba8a;
-      --rule:      #252836;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 60px;
-      padding: 0 2.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(19, 22, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-name {
-      font-size: 0.95rem; font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem; font-weight: 300;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--text-mid); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--accent-hi); }
-
-    /* LAYOUT */
-    .page {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 120px 2rem 100px;
-    }
-
-    .page-header {
-      margin-bottom: 3rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .page-title {
-      font-size: 2rem;
-      font-weight: 600;
-    }
-
-    /* PROJECT LIST */
-    .project-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    .project {
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .project:last-child {
-      border-bottom: none;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .project-title {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .project-title:hover {
-      color: var(--accent-hi);
-    }
-
-    .project-year {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--text-faint);
-      letter-spacing: 0.05em;
-    }
-
-    .project-desc {
-      font-size: 0.95rem;
-      color: var(--text-mid);
-      margin-bottom: 0.8rem;
-    }
-
-    /* TAGS (reuse CV style) */
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .tags span {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-      color: var(--text-mid);
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      padding: 0.3rem 0.7rem;
-      border-radius: 4px;
-    }
-
-    .project-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .project-links a:hover {
-      color: var(--accent-hi);
-    }
-
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .footer-note {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.67rem;
-      color: var(--text-faint);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/site.js" defer></script>
 </head>
-
 <body>
 
-<nav>
-  <a href="index.html" class="nav-name">Christopher Inman</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="publications.html">Publications</a></li>
-    <li><a href="projects.html" class="active">Projects</a></li>
-    <li><a href="cv.html">CV</a></li>
-    <li><a href="contact_links.html">Contact</a></li>
-  </ul>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<main class="page">
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CI</span><span>Christopher Inman</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="contact_links.html">Contact</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="container">
 
   <header class="page-header">
-    <h1 class="page-title">Projects</h1>
+    <span class="eyebrow reveal">Portfolio</span>
+    <h1 class="page-title reveal" style="--i:1">Projects</h1>
+    <p class="lead reveal" style="--i:2">Independent projects exploring training performance and personal finance with Python, SQL, and Power BI.</p>
   </header>
 
   <div class="project-list">
 
-    <div class="project">
-      <div class="project-header">
-        <a class="project-title" href="https://github.com/CJInman/Stength-Training-Warehouse" target="_blank">
-        Training Data Warehouse
-        </a>
+    <article class="card project reveal" style="--i:3">
+      <div class="project-side">
         <span class="project-year">2026</span>
+        <h2 class="project-title"><a href="https://github.com/CJInman/Stength-Training-Warehouse" target="_blank" rel="noopener">Training Data Warehouse</a></h2>
+        <ul class="tags" aria-label="Tools">
+          <li>SQL</li>
+          <li>Python</li>
+          <li>Pandas</li>
+        </ul>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/CJInman/Stength-Training-Warehouse" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          View on GitHub
+        </a>
       </div>
+      <ul class="list">
+        <li>Designed and implemented a relational MySQL database with primary and foreign key constraints to model training sessions, exercises, and set-level performance data.</li>
+        <li>Built a Python ETL pipeline using Pandas to validate, transform, and load structured training data into MySQL.</li>
+        <li>Developed analytical SQL queries using joins, aggregations, common table expressions (CTEs), and window functions to track training volume, estimate strength progression, and analyse long-term performance trends.</li>
+      </ul>
+    </article>
 
-      <p class="project-desc">
-        - Designed and implemented a relational MySQL database with primary and foreign key constraints to model training sessions, exercises, and set-level performance data.<br>
-        - Built a Python ETL pipeline using Pandas to validate, transform, and load structured training data into MySQL.<br>
-        - Developed analytical SQL queries using joins, aggregations, common table expressions (CTEs), and window functions to track training volume, estimate strength progression, and analyse long-term performance trends.
-      </p>
-
-      <div class="tags">
-        <span>SQL</span>
-        <span>Python</span>
-        <span>Pandas</span>
+    <article class="card project reveal" style="--i:4">
+      <div class="project-side">
+        <span class="project-year">2026</span>
+        <h2 class="project-title"><a href="https://github.com/CJInman/Training-Analytics" target="_blank" rel="noopener">Training Analytics Pipeline</a></h2>
+        <ul class="tags" aria-label="Tools">
+          <li>Python</li>
+          <li>Pandas</li>
+          <li>Matplotlib</li>
+        </ul>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/CJInman/Training-Analytics" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          View on GitHub
+        </a>
       </div>
+      <ul class="list">
+        <li>Built an end-to-end Python analytics pipeline to transform raw training data into structured performance insights on strength progression and workload trends.</li>
+        <li>Processed 2000+ training sessions across 3 core lifts, generating time-series analysis of 40,000+ logged sets and 2 primary performance metrics (estimated 1RM and training volume).</li>
+        <li>Visualised strength trends and training load over time.</li>
+        <li>Used synthetic data to ensure reproducibility and enable public deployment.</li>
+      </ul>
+    </article>
 
-      <div class="project-links">
-        <a href="https://github.com/CJInman/Stength-Training-Warehouse" target="_blank">GitHub ↗</a>
+    <article class="card project reveal" style="--i:5">
+      <div class="project-side">
+        <span class="project-year">2026</span>
+        <h2 class="project-title"><a href="https://github.com/CJInman/Personal-Finance-Tracker" target="_blank" rel="noopener">Personal Finance Dashboard</a></h2>
+        <ul class="tags" aria-label="Tools">
+          <li>Python</li>
+          <li>Pandas</li>
+          <li>Matplotlib</li>
+        </ul>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/CJInman/Personal-Finance-Tracker" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+          View on GitHub
+        </a>
       </div>
-    </div>
+      <ul class="list">
+        <li>Built an end-to-end personal finance analytics dashboard in Power BI using transaction data in Excel and Power Query.</li>
+        <li>Cleaned and transformed transaction data using Pandas and a keyword based merchant classification system.</li>
+        <li>Created DAX measures (7-day and 31-day moving averages) to analyse spending trends and increase readability of data.</li>
+        <li>Identified key insights in spending behaviour including seasonal cashflow patterns and top expense categories.</li>
+        <li>Identified 40% of all expenses were non-essential and produced targeted recommendations to reduce outgoings.</li>
+        <li>Produced anonymised synthetic dataset for public portfolio use.</li>
+      </ul>
+    </article>
 
   </div>
-
-  <div class="project-list">
-
-    <div class="project">
-      <div class="project-header">
-        <a class="project-title" href="https://github.com/CJInman/Training-Analytics" target="_blank">
-          Training Analytics Pipeline
-        </a>
-        <span class="project-year">2026</span>
-      </div>
-
-      <p class="project-desc">
-        - Built an end-to-end Python analytics pipeline to transform raw training data into structured performance insights on strength progression and workload trends.<br>
-        - Processed 2000+ training sessions across 3 core lifts, generating time-series analysis of 40,000+ logged sets and 2 primary performance metrics (estimated 1RM and training volume).<br>
-        - Visualised strength trends and training load over time.<br>
-        - Used synthetic data to ensure reproducibility and enable public deployment.
-      </p>
-
-      <div class="tags">
-        <span>Python</span>
-        <span>Pandas</span>
-        <span>Matplotlib</span>
-      </div>
-
-      <div class="project-links">
-        <a href="https://github.com/CJInman/Training-Analytics" target="_blank">GitHub ↗</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="project-list">
-
-    <div class="project">
-      <div class="project-header">
-        <a class="project-title" href="https://github.com/CJInman/Personal-Finance-Tracker" target="_blank">
-          Personal Finance Dashboard
-        </a>
-        <span class="project-year">2026</span>
-      </div>
-
-      <p class="project-desc">
-        - Built an end-to-end personal finance analytics dashboard in Power BI using transaction data  in Excel and Power Query.<br>
-        - Cleaned and transformed transaction data using Pandas and a keyword based merchant classification system.<br>
-        - Created DAX measures (7-day and 31-day moving averages) to analyse spending trends and increase readability of data.<br>
-        - Identified key insights in spending behaviour including seasonal cashflow patterns and top expense categories.<br>
-        - Identified 40% of all expenses were non-essential and produced targeted recommendations to reduce outgoings.<br>
-        - Produced anonymised synthetic dataset for public portfolio use.<br>
-      </p>
-
-      <div class="tags">
-        <span>Python</span>
-        <span>Pandas</span>
-        <span>Matplotlib</span>
-      </div>
-
-      <div class="project-links">
-        <a href="https://github.com/CJInman/Personal-Finance-Tracker" target="_blank">GitHub ↗</a>
-      </div>
-    </div>
-
-  </div>
-
-  <footer>
-    <span class="footer-note">Christopher Inman | Astrophysics Researcher</span>
-    <span class="footer-note">Updated 2026</span>
-  </footer>
 
 </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Christopher Inman · Data Analysis &amp; Scientific Programming</p>
+    <p>Updated 2026</p>
+  </div>
+</footer>
 
 </body>
 </html>

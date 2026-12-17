@@ -1,282 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications | Christopher Inman</title>
+  <meta name="description" content="Peer-reviewed publications and PhD thesis by Christopher Inman on radiative transfer modelling of galaxies." />
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      d.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #0f1117;
-      --bg-nav:    #13161f;
-      --surface:   #1c1f2b;
-      --text:      #e2e4ec;
-      --text-mid:  #9da3b4;
-      --text-faint:#999ead;
-      --accent:    #6a9fd8;
-      --accent-hi: #88b8f0;
-      --green:     #5fba8a;
-      --rule:      #252836;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 16px;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 60px;
-      padding: 0 2.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(19, 22, 31, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-name {
-      font-size: 0.95rem; font-weight: 600;
-      letter-spacing: 0.01em;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem; font-weight: 300;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--text-mid); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--accent-hi); }
-
-    /* ── LAYOUT ── */
-    .page {
-      max-width: 820px; margin: 0 auto;
-      padding: 120px 2rem 100px;
-    }
-
-    /* ── HEADER ── */
-    .page-header {
-      display: flex; align-items: center;
-      justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
-      margin-bottom: 3rem; padding-bottom: 2rem;
-      border-bottom: 1px solid var(--rule);
-    }
-    .page-title {
-      font-size: 2rem; font-weight: 600;
-      color: var(--text); letter-spacing: -0.02em;
-    }
-
-    .profile-badges { display: flex; flex-direction: row; gap: 0.6rem; flex-wrap: wrap; }
-    .badge-link {
-      display: flex; align-items: center; gap: 0.5rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; letter-spacing: 0.07em; text-transform: uppercase;
-      color: var(--text-mid); text-decoration: none;
-      border: 1px solid var(--rule); padding: 0.35rem 0.75rem; border-radius: 4px;
-      background: var(--surface);
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .badge-link:hover { color: var(--accent-hi); border-color: var(--accent); }
-    .badge-link svg { width: 13px; height: 13px; flex-shrink: 0; }
-
-    /* ── PUB LIST ── */
-    .pub-list { display: flex; flex-direction: column; }
-
-    .pub-item {
-      display: grid; grid-template-columns: 3rem 1fr; gap: 0 1.75rem;
-      padding: 2rem 0; border-bottom: 1px solid var(--rule);
-      opacity: 0; transform: translateY(12px);
-      animation: fadeUp 0.45s ease forwards;
-    }
-    .pub-item:nth-child(1) { animation-delay: 0.05s; }
-    .pub-item:nth-child(2) { animation-delay: 0.12s; }
-    .pub-item:nth-child(3) { animation-delay: 0.19s; }
-    .pub-item:nth-child(4) { animation-delay: 0.26s; }
-
-    @keyframes fadeUp { to { opacity: 1; transform: none; } }
-
-    .pub-year {
-      font-family: 'DM Mono', monospace;
-      font-size: 1.05rem; font-weight: 300;
-      color: var(--text-faint); letter-spacing: 0.03em;
-      text-align: right; padding-top: 0.25rem;
-    }
-
-    .pub-status {
-      display: inline-block;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--green); border: 1px solid var(--green);
-      padding: 0.1rem 0.5rem; border-radius: 3px;
-      margin-bottom: 0.6rem; opacity: 0.85;
-    }
-
-    .pub-title {
-      font-size: 1.1rem; font-weight: 500;
-      line-height: 1.5; color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-
-    .pub-authors {
-      font-size: 0.9rem; color: var(--text-mid);
-      line-height: 1.6; margin-bottom: 0.4rem;
-    }
-    .pub-authors strong { color: var(--text); font-weight: 600; }
-
-    .pub-journal {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.9rem; color: var(--text-faint);
-      letter-spacing: 0.03em; margin-bottom: 0.85rem;
-    }
-
-    .pub-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .pub-link {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent); text-decoration: none;
-      display: flex; align-items: center; gap: 0.28rem;
-      transition: color 0.2s;
-    }
-    .pub-link::before { content: '↗'; font-size: 0.7rem; transition: transform 0.2s; }
-    .pub-link:hover { color: var(--accent-hi); }
-    .pub-link:hover::before { transform: translate(1px,-1px); }
-
-    /* ── FOOTER ── */
-    footer {
-      margin-top: 4rem; padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-note {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem; color: var(--text-faint); letter-spacing: 0.05em;
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 600px) {
-      nav { padding: 0 1.2rem; }
-      .nav-links { gap: 1.4rem; }
-      .page { padding: 100px 1.2rem 60px; }
-      .page-header { flex-direction: column; align-items: flex-start; }
-      .pub-item { grid-template-columns: 1fr; }
-      .pub-year { text-align: left; margin-bottom: 0.35rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-name">Christopher Inman</a>
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="publications.html" class="active">Publications</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="cv.html">CV</a></li>
-    <li><a href="contact_links.html">Contact</a></li>
-  </ul>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<main class="page">
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CI</span><span>Christopher Inman</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="publications.html" aria-current="page">Publications</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="contact_links.html">Contact</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main" class="container">
 
   <header class="page-header">
-    <h1 class="page-title">Publications</h1>
-    <div class="profile-badges">
-      <a class="badge-link" href="https://arxiv.org/a/inman_c_1.html" target="_blank" rel="noopener">
-        arXiv
-      </a>
-      <a class="badge-link" href="https://orcid.org/0000-0001-5273-8398" target="_blank" rel="noopener">
-        ORCID
-      </a>
-      <a class="badge-link" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-5273-8398&sort=date+desc" target="_blank" rel="noopener">
-        NASA ADS
-      </a>
-      <a class="badge-link" href="https://scholar.google.com/citations?user=NtPVJIIAAAAJ&hl=en" target="_blank" rel="noopener">
-        Google Scholar
-      </a>
+    <span class="eyebrow reveal">Research</span>
+    <h1 class="page-title reveal" style="--i:1">Publications</h1>
+    <p class="lead reveal" style="--i:2">Papers and thesis from my astrophysics research on radiative transfer models of galaxies.</p>
+    <div class="page-actions reveal" style="--i:3">
+      <a class="btn btn-secondary btn-sm" href="https://arxiv.org/a/inman_c_1.html" target="_blank" rel="noopener">arXiv</a>
+      <a class="btn btn-secondary btn-sm" href="https://orcid.org/0000-0001-5273-8398" target="_blank" rel="noopener">ORCID</a>
+      <a class="btn btn-secondary btn-sm" href="https://ui.adsabs.harvard.edu/search/q=orcid%3A0000-0001-5273-8398&amp;sort=date+desc" target="_blank" rel="noopener">NASA ADS</a>
+      <a class="btn btn-secondary btn-sm" href="https://scholar.google.com/citations?user=NtPVJIIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
     </div>
   </header>
 
-  <div class="pub-list">
-
-    <article class="pub-item">
-      <div class="pub-year">2026</div>
-      <div class="pub-body">
-        <p class="pub-title">The Galaxies’ Energy Balance Problem Solved</p>
+  <section class="section" aria-labelledby="y2026">
+    <h2 class="section-label is-year" id="y2026">2026</h2>
+    <div class="stack">
+      <article class="card">
+        <h3 class="pub-title"><a href="https://doi.org/10.1093/mnras/stag1342" target="_blank" rel="noopener">The Galaxies’ Energy Balance Problem Solved</a></h3>
         <p class="pub-authors"><strong>Inman C. J.</strong>, Popescu C. C., Murphy D.</p>
-        <p class="pub-journal">MNRAS &nbsp;·&nbsp; 551 </p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1093/mnras/stag1342" target="_blank" rel="noopener">DOI</a>
-          <a class="pub-link" href="bibtex/inman2026.bib">BibTeX</a>
+        <div class="pub-meta">
+          <span class="pub-venue">MNRAS · 551</span>
+          <a class="pill" href="https://doi.org/10.1093/mnras/stag1342" target="_blank" rel="noopener">DOI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="pill" href="bibtex/inman2026.bib">BibTeX</a>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
+  </section>
 
-    <article class="pub-item">
-      <div class="pub-year">2025</div>
-
-      <div class="pub-body">
-        <p class="pub-title">Radiative Transfer Galaxy Models with Quiescent Clumps </p>
+  <section class="section" aria-labelledby="y2025">
+    <h2 class="section-label is-year" id="y2025">2025</h2>
+    <div class="stack">
+      <article class="card">
+        <h3 class="pub-title"><a href="http://doi.org/10.17030/uclan.thesis.00059124" target="_blank" rel="noopener">Radiative Transfer Galaxy Models with Quiescent Clumps</a></h3>
         <p class="pub-authors"><strong>Inman C. J.</strong></p>
-        <p class="pub-journal">PhD Thesis</p>
-        <div class="pub-links">
-          <a class="pub-link" href="http://doi.org/10.17030/uclan.thesis.00059124" target="_blank" rel="noopener">DOI</a>
+        <div class="pub-meta">
+          <span class="pub-venue">PhD Thesis</span>
+          <a class="pill" href="http://doi.org/10.17030/uclan.thesis.00059124" target="_blank" rel="noopener">DOI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
+      </article>
 
-      <div class="pub-body">
-        <p class="pub-title">Uncovering the truth about M101, NGC 3938, and their significant others through radiative transfer</p>
+      <article class="card">
+        <h3 class="pub-title"><a href="https://doi.org/10.1093/mnras/stae2809" target="_blank" rel="noopener">Uncovering the truth about M101, NGC 3938, and their significant others through radiative transfer</a></h3>
         <p class="pub-authors">Pricopi D., Popescu C. C., Rushton M. T., Murphy D., <strong>Inman C. J.</strong>, Toma R.</p>
-        <p class="pub-journal">MNRAS &nbsp;·&nbsp; 537, 56–83</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1093/mnras/stae2809" target="_blank" rel="noopener">DOI</a>
-          <a class="pub-link" href="bibtex/pricopi2025.bib">BibTeX</a>
+        <div class="pub-meta">
+          <span class="pub-venue">MNRAS · 537, 56–83</span>
+          <a class="pill" href="https://doi.org/10.1093/mnras/stae2809" target="_blank" rel="noopener">DOI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="pill" href="bibtex/pricopi2025.bib">BibTeX</a>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
+  </section>
 
-    <article class="pub-item">
-      <div class="pub-year">2023</div>
-      <div class="pub-body">
-        <p class="pub-title">Deriving the intrinsic properties of M51 with radiative transfer models</p>
+  <section class="section" aria-labelledby="y2023">
+    <h2 class="section-label is-year" id="y2023">2023</h2>
+    <div class="stack">
+      <article class="card">
+        <h3 class="pub-title"><a href="https://doi.org/10.1093/mnras/stad2676" target="_blank" rel="noopener">Deriving the intrinsic properties of M51 with radiative transfer models</a></h3>
         <p class="pub-authors"><strong>Inman C. J.</strong>, Popescu C. C., Rushton M. T., Murphy D.</p>
-        <p class="pub-journal">MNRAS &nbsp;·&nbsp; 526, 118–137</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1093/mnras/stad2676" target="_blank" rel="noopener">DOI</a>
-          <a class="pub-link" href="bibtex/inman2023.bib">BibTeX</a>
+        <div class="pub-meta">
+          <span class="pub-venue">MNRAS · 526, 118–137</span>
+          <a class="pill" href="https://doi.org/10.1093/mnras/stad2676" target="_blank" rel="noopener">DOI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="pill" href="bibtex/inman2023.bib">BibTeX</a>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
+  </section>
 
-    <article class="pub-item">
-      <div class="pub-year">2022</div>
-      <div class="pub-body">
-        <p class="pub-title">Decoding NGC 628 with radiative transfer methods</p>
+  <section class="section" aria-labelledby="y2022">
+    <h2 class="section-label is-year" id="y2022">2022</h2>
+    <div class="stack">
+      <article class="card">
+        <h3 class="pub-title"><a href="https://doi.org/10.1093/mnras/stac1165" target="_blank" rel="noopener">Decoding NGC 628 with radiative transfer methods</a></h3>
         <p class="pub-authors">Rushton M. T., Popescu C. C., <strong>Inman C.</strong>, Natale G., Pricopi D.</p>
-        <p class="pub-journal">MNRAS &nbsp;·&nbsp; 514, 113–138</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1093/mnras/stac1165" target="_blank" rel="noopener">DOI</a>
-          <a class="pub-link" href="bibtex/rushton2022.bib">BibTeX</a>
+        <div class="pub-meta">
+          <span class="pub-venue">MNRAS · 514, 113–138</span>
+          <a class="pill" href="https://doi.org/10.1093/mnras/stac1165" target="_blank" rel="noopener">DOI<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="pill" href="bibtex/rushton2022.bib">BibTeX</a>
         </div>
-      </div>
-    </article>
-
-  </div>
-
-  <footer>
-    <span class="footer-note">Christopher Inman | Astrophysics Researcher</span>
-    <span class="footer-note">Updated 2026</span>
-  </footer>
+      </article>
+    </div>
+  </section>
 
 </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Christopher Inman · Data Analysis &amp; Scientific Programming</p>
+    <p>Updated 2026</p>
+  </div>
+</footer>
+
 </body>
 </html>

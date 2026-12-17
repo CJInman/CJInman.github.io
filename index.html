@@ -1,244 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Christopher Inman | Data Scientist</title>
+  <meta name="description" content="Christopher Inman — PhD astrophysicist working in data analysis and scientific programming with Python, SQL and Power BI." />
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>
+    (function () {
+      var d = document.documentElement, t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      d.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #0f1117;
-      --bg-nav:    #13161f;
-      --surface:   #1c1f2b;
-      --text:      #e2e4ec;
-      --text-mid:  #9da3b4;
-      --text-faint:#7d818d;
-      --accent:    #5c7fa3;
-      --accent-hi: #7fa6cc;
-      --highlight: #c8a96a;
-      --green:     #5fba8a;
-      --rule:      #252836;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, sans-serif;
-      font-size: 24px;
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 60px; padding: 0 2.5rem;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(19,22,31,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-    }
-    .nav-name {
-      font-size: 0.95rem; font-weight: 600;
-      color: var(--text); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a {
-      position: relative;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem; font-weight: 300;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--text-mid); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links a.active { color: var(--accent-hi); }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 0;
-      height: 1px;
-      background: var(--accent);
-      transition: width 0.2s ease;
-    }
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .page {
-      max-width: 820px; margin: 0 auto;
-      padding: 120px 2rem 100px;
-    }
-
-    .hero {
-      display: flex; align-items: center; gap: 2.5rem;
-      margin-bottom: 3.5rem; padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--rule);
-      flex-wrap: wrap;
-    }
-    .hero-photo {
-      width: 110px; height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--rule);
-      flex-shrink: 0;
-    }
-    .hero-name {
-      font-size: 1.9rem; font-weight: 600;
-      color: var(--text); letter-spacing: -0.02em;
-      margin-bottom: 0.25rem;
-    }
-    .hero-role {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem; font-weight: 300;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--text-faint);
-    }
-
-    .hero-tagline {
-      margin-top: 0.6rem;
-      font-size: 0.95rem;
-      color: var(--text-mid);
-      max-width: 520px;
-    }
-
-    section { margin-bottom: 2.8rem; }
-
-    h2 {
-      font-size: 0.72rem; font-weight: 600;
-      font-family: 'DM Mono', monospace;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--text-faint);
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    p { color: var(--text-mid); margin-bottom: 0.75rem; font-size: 1.05rem; }
-    p a { color: var(--accent); text-decoration: none; }
-    p a:hover { color: var(--accent-hi); text-decoration: underline; }
-
-    ul.interests {
-      list-style: none;
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-    }
-    ul.interests li {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem; letter-spacing: 0.06em;
-      color: var(--text-mid);
-      border: 1px solid var(--rule);
-      background: var(--surface);
-      padding: 0.3rem 0.75rem; border-radius: 4px;
-    }
-
-    .pub-cta {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase;
-      color: var(--accent); text-decoration: none;
-      border: 1px solid var(--accent);
-      padding: 0.45rem 1rem; border-radius: 4px;
-      transition: color 0.2s, background 0.2s;
-    }
-    .pub-cta:hover { color: var(--accent-hi); background: rgba(106,159,216,0.08); }
-    .pub-cta::after { content: '→'; }
-
-    footer {
-      margin-top: 4rem; padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
-    }
-    .footer-note {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.67rem; color: var(--text-faint); letter-spacing: 0.05em;
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 1.2rem; }
-      .nav-links { gap: 1.4rem; }
-      .page { padding: 100px 1.2rem 60px; }
-      .hero { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
 
-<nav>
-  <a href="index.html" class="nav-name">Christopher Inman</a>
-  <ul class="nav-links">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="publications.html">Publications</a></li>
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="cv.html">CV</a></li>
-    <li><a href="contact_links.html">Contact</a></li>
-  </ul>
-</nav>
+<a class="skip-link" href="#main">Skip to content</a>
 
-<main class="page">
+<header class="site-header">
+  <nav class="nav container" aria-label="Main">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">CI</span><span>Christopher Inman</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="cv.html">CV</a></li>
+      <li><a href="contact_links.html">Contact</a></li>
+    </ul>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Toggle colour theme">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
+    <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </nav>
+</header>
 
-  <div class="hero">
-    <img class="hero-photo" src="myphoto.jpg" alt="Christopher Inman" />
-    <div>
-      <h1 class="hero-name">Christopher Inman</h1>
-      <p class="hero-role">PhD Astrophysicist | Data Analysis & Scientific Programming</p>
-      <p class="hero-tagline"></p>
+<main id="main" class="container">
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-meta reveal">
+        <span class="status"><span class="status-dot" aria-hidden="true"></span>Open to data roles</span>
+        <span class="location">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          Preston, UK
+        </span>
+      </div>
+
+      <h1 class="hero-title reveal" style="--i:1">Christopher Inman</h1>
+      <p class="hero-role reveal" style="--i:2"><strong>PhD Astrophysicist</strong><span class="sep" aria-hidden="true">·</span>Data Analysis &amp; Scientific Programming</p>
+      <p class="hero-lead reveal" style="--i:3">I’m a PhD-trained astrophysicist transitioning into data analysis and data science. I enjoy building software to solve difficult problems, working with complex datasets, and explaining what the results tell us.</p>
+
+      <div class="hero-actions reveal" style="--i:4">
+        <a class="btn btn-primary" href="projects.html">
+          Explore projects
+          <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-secondary" href="Christopher_Inman_CV.pdf" download>
+          Download CV
+          <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        </a>
+        <ul class="social">
+          <li>
+            <a href="https://github.com/cjinman" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/c-j-inman" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:cjinman@lancashire.ac.uk" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
 
-  <section>
-    <h2>About Me</h2>
-    <p>I’m a PhD-trained astrophysicist transitioning into data analysis and data science. I enjoy building software to solve difficult problems, working with complex datasets, and explaining what the results tell us.</p>
-    <p>My research involved developing computational models of how light travels through galaxies. I wrote scientific software, processed observational data, and tested model predictions against real measurements. This work developed my strengths in quantitative analysis, programming, validation, and investigating unexpected results.</p>
-    <p>I’m now building on that experience with Python, pandas, SQL, and Power BI, developing practical skills in data cleaning, database design, reporting, and visualisation through independent projects.</p>
-    <p>My teaching, research presentations, and public outreach have also given me experience communicating technical ideas to audiences with different levels of knowledge.</p>
-    <p>I’m based in Preston and seeking data analyst or junior data scientist opportunities where I can contribute my research and programming experience while developing further as a data professional.</p>
+    <div class="hero-media reveal" style="--i:2">
+      <img class="hero-photo" src="myphoto.jpg" alt="Portrait of Christopher Inman" width="460" height="460" />
+    </div>
   </section>
 
-  <section>
-  <h2>Technical Skills</h2>
-  <ul class="interests">
-    <li>Python &amp; pandas</li>
-    <li>SQL &amp; MySQL</li>
-    <li>Power BI</li>
-    <li>Data Cleaning &amp; Validation</li>
-    <li>Data Visualisation</li>
-    <li>Computational Modelling</li>
-    <li>Fortran &amp; IDL</li>
-    <li>Git</li>
-  </ul>
-</section>
+  <section class="section" aria-labelledby="about-title">
+    <h2 class="section-label" id="about-title">About</h2>
+    <div class="prose">
+      <p>My research involved developing computational models of how light travels through galaxies. I wrote scientific software, processed observational data, and tested model predictions against real measurements. This work developed my strengths in quantitative analysis, programming, validation, and investigating unexpected results.</p>
+      <p>I’m now building on that experience with Python, pandas, SQL, and Power BI, developing practical skills in data cleaning, database design, reporting, and visualisation through independent projects.</p>
+      <p>My teaching, research presentations, and public outreach have also given me experience communicating technical ideas to audiences with different levels of knowledge.</p>
+      <p>I’m based in Preston and seeking data analyst or junior data scientist opportunities where I can contribute my research and programming experience while developing further as a data professional.</p>
+    </div>
+  </section>
 
-  <section>
-  <h2>Data Projects</h2>
-  <p>
-    My projects explore training performance and personal finance using
-    Python, SQL, and Power BI. They cover processing raw data, designing
-    relational databases, and building reports and visualisations.
-  </p>
-  <a class="pub-cta" href="projects.html">Explore Projects</a>
-</section>
+  <section class="section" aria-labelledby="skills-title">
+    <h2 class="section-label" id="skills-title">Technical skills</h2>
+    <ul class="chips">
+      <li>Python &amp; pandas</li>
+      <li>SQL &amp; MySQL</li>
+      <li>Power BI</li>
+      <li>Data Cleaning &amp; Validation</li>
+      <li>Data Visualisation</li>
+      <li>Computational Modelling</li>
+      <li>Fortran &amp; IDL</li>
+      <li>Git</li>
+    </ul>
+  </section>
 
-<section>
-  <h2>Research &amp; Publications</h2>
-  <p>
-    My astrophysics research involved developing and validating computational
-    models against observations of galaxies. My publications explain the
-    methods, results, and scientific conclusions.
-  </p>
-  <a class="pub-cta" href="publications.html">View Publications</a>
-</section>
+  <section class="section" aria-labelledby="work-title">
+    <h2 class="section-label" id="work-title">Selected work</h2>
+    <div class="card-grid">
+      <a class="card card-link" href="projects.html">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V8M18 17v-7"/></svg>
+        </span>
+        <h3 class="card-title">Data Projects</h3>
+        <p class="card-text">My projects explore training performance and personal finance using Python, SQL, and Power BI. They cover processing raw data, designing relational databases, and building reports and visualisations.</p>
+        <span class="card-cta">
+          Explore projects
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
 
-  <footer>
-    <span class="footer-note">Christopher Inman | Data Analysis &amp; Scientific Programming</span>
-    <span class="footer-note">Updated 2026</span>
-  </footer>
+      <a class="card card-link" href="publications.html">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10.5" ry="3.6" transform="rotate(-24 12 12)"/></svg>
+        </span>
+        <h3 class="card-title">Research &amp; Publications</h3>
+        <p class="card-text">My astrophysics research involved developing and validating computational models against observations of galaxies. My publications explain the methods, results, and scientific conclusions.</p>
+        <span class="card-cta">
+          View publications
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+    </div>
+  </section>
 
 </main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>Christopher Inman · Data Analysis &amp; Scientific Programming</p>
+    <p>Updated 2026</p>
+  </div>
+</footer>
+
 </body>
 </html>
